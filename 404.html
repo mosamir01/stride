@@ -8,7 +8,11 @@
 <meta name="theme-color" content="#0B0D10">
 <meta property="og:title" content="Race me on Stride">
 <meta property="og:description" content="Every step counts. Races with friends, weekly leagues and Bib, your running buddy.">
-<meta property="og:image" content="https://mosamir01.github.io/stride/icon.png">
+<meta property="og:image" content="https://stridewalk.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Race me on Stride: Bib running down the track toward the finish line">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet">
@@ -34,21 +38,30 @@ img.bib{width:150px;height:150px}
 <h1 id="title">Race me on Stride.</h1>
 <p>Every step counts: races with friends, weekly leagues, and Bib cheering you on.</p>
 <a class="open" id="open" href="stride://">Open in Stride</a>
-<a href="https://apps.apple.com/app/id6816761374" aria-label="Download Stride on the App Store"><img id="badge" src="/app-store-badge.svg" alt="Download on the App Store" style="height:48px"></a>
+<a id="store" href="https://apps.apple.com/app/id6816761374" aria-label="Download Stride on the App Store"><img id="badge" src="/app-store-badge.svg" alt="Download on the App Store" style="height:48px"></a>
 <span class="note" id="note">Already have Stride? Tap <b>Open in Stride</b>.</span>
 </main>
 <script>
 // stride://u/<name> opens the inviter's profile in the app; the name comes from the link (…/u/?mo2).
-// Served for /<username> (stridewalk.app) and /stride/<username> (the GitHub address).
+// Served for /u/<username> and /c/<race id> (stridewalk.pages.dev) and /stride/<username> (the GitHub address).
 var base = location.pathname.indexOf('/stride/') === 0 ? '/stride/' : '/';
 document.getElementById('bib').src = base + 'bib/determined.png';
 document.getElementById('badge').src = base + 'app-store-badge.svg';
 var parts = location.pathname.split('/').filter(Boolean);
 var name = decodeURIComponent(parts[parts.length - 1] || '').toLowerCase();
-if (/^[a-z0-9_]{3,20}$/.test(name)) {
+if (parts[parts.length - 2] === 'c' && /^[0-9a-f-]{36}$/.test(name)) {
+  document.getElementById('title').textContent = 'Join the race on Stride.';
+  document.getElementById('open').href = 'stride://c/' + name;
+  document.getElementById('note').innerHTML = 'Already have Stride? Tap <b>Open in Stride</b> to join.';
+} else if (/^[a-z0-9_]{3,20}$/.test(name)) {
   document.getElementById('title').textContent = '@' + name + ' wants to race you.';
   document.getElementById('open').href = 'stride://u/' + name;
-  document.getElementById('note').innerHTML = 'Already have Stride? Tap <b>Open in Stride</b>, or add <b>@' + name + '</b> from You › Friends.';
+  document.getElementById('note').innerHTML = 'Get Stride, then tap <b>Paste</b> when it asks who invited you — you both get 3 days of Pro. Already have Stride? Tap <b>Open in Stride</b>.';
+  // Refer a friend: the app asks "Who invited you?" after sign-up and reads this link from the clipboard. The copy starts
+  // on the tap and the badge's own link opens the store, so iOS still hands it straight to the App Store app.
+  document.getElementById('store').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText('https://stridewalk.pages.dev/u/' + name).catch(function () {});
+  });
 }
 </script>
 </body>

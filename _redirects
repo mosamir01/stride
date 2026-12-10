@@ -1,0 +1,3 @@
+# Cloudflare Pages: invite and race links show the invite page (200, so link previews work).
+/u/:name /404 200
+/c/:id /404 200

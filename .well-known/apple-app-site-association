@@ -2,16 +2,55 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["MBTR582HPK.com.ms.Stride"],
+        "appIDs": [
+          "MBTR582HPK.com.ms.Stride"
+        ],
         "components": [
-          { "/": "/", "exclude": true, "comment": "the website itself stays in the browser" },
-          { "/": "/*.html", "exclude": true },
-          { "/": "/*.png", "exclude": true },
-          { "/": "/*.svg", "exclude": true },
-          { "/": "/bib/*", "exclude": true },
-          { "/": "/u/*", "comment": "invite page: /u/?username" },
-          { "/": "/c/*", "comment": "race links" },
-          { "/": "/*", "comment": "invites: /username" }
+          {
+            "/": "/",
+            "exclude": true,
+            "comment": "the website itself stays in the browser"
+          },
+          {
+            "/": "/*.html",
+            "exclude": true
+          },
+          {
+            "/": "/privacy",
+            "exclude": true
+          },
+          {
+            "/": "/terms",
+            "exclude": true
+          },
+          {
+            "/": "/*.png",
+            "exclude": true
+          },
+          {
+            "/": "/*.svg",
+            "exclude": true
+          },
+          {
+            "/": "/bib/*",
+            "exclude": true
+          },
+          {
+            "/": "/cdn-cgi/*",
+            "exclude": true
+          },
+          {
+            "/": "/u/*",
+            "comment": "invites: /u/<username>, /u/?<username>"
+          },
+          {
+            "/": "/c/*",
+            "comment": "race links: /c/<race id>"
+          },
+          {
+            "/": "/*",
+            "comment": "invites: /<username>"
+          }
         ]
       }
     ]
