@@ -36,6 +36,15 @@
             "exclude": true
           },
           {
+            "/": "/p/*",
+            "exclude": true,
+            "comment": "walking challenge pages (Pinterest) stay in the browser"
+          },
+          {
+            "/": "/p",
+            "exclude": true
+          },
+          {
             "/": "/cdn-cgi/*",
             "exclude": true
           },
